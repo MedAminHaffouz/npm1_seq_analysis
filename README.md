@@ -69,30 +69,4 @@ In the setup cell, replace `your@email.com` with your real email (required by NC
 **6. Run all cells**
 BLAST results are cached in `npm1_blast.xml` — no re-querying needed. Full execution takes under 2 minutes.
 
----
 
-## Background — Why NPM1 and Why AML
-
-**Acute Myeloid Leukemia** is an aggressive blood cancer where abnormal myeloid precursor cells proliferate uncontrollably, crowding out healthy blood cells. It is genetically heterogeneous — different patients carry different driver mutations — making reliable biomarkers essential for diagnosis and treatment stratification.
-
-**NPM1** encodes a multifunctional nucleolar protein involved in ribosome biogenesis, genome stability, and nuclear-cytoplasmic shuttling. In ~30% of AML cases, an exon 12 insertion mutation disrupts the nuclear localization signal and causes cytoplasmic mislocalization of the protein. This aberrant localization is so consistent that NPM1 mutation status is a WHO-recognized AML diagnostic criterion.
-
-Patients with NPM1 mutation and no concurrent FLT3-ITD mutation have a relatively favorable prognosis, making NPM1 not just a diagnostic but a treatment-guiding biomarker.
-
----
-
-## Connection to Machine Learning
-
-The evolutionary conservation signal quantified here by BLAST and pairwise alignment is the same signal used by:
-- **SIFT / PolyPhen** — classical mutation effect predictors that use cross-species conservation as a primary feature
-- **ESM2** (Meta AI) — a protein language model trained on millions of sequences that learns conservation implicitly through transformer pretraining
-
-This notebook is a manual, interpretable version of what those models do automatically at scale.
-
----
-
-## Data Sources
-
-- mRNA sequence: [NCBI NM_002520.7](https://www.ncbi.nlm.nih.gov/nuccore/NM_002520)
-- BLAST database: NCBI nr (non-redundant protein sequences)
-- Homolog accessions fetched via NCBI Entrez API (Biopython)
