@@ -1,0 +1,4 @@
+biopython>=1.81
+pandas>=2.0
+jupyter>=1.0
+notebook>=7.0
